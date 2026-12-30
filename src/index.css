@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  /* Apple iPhone / iOS SF Pro Display & SF Pro Text inspired system stack with crisp Inter fallback */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --bg: #000000;
+    --bg-panel: #050506;
+    --bg-card: #09090b;
+    --ink: #ffffff;
+    --ink-muted: #98989f;
+    --ink-dim: #636369;
+    --crimson: #e11d2e;
+    --crimson-deep: #99101c;
+    --rule: rgba(255, 255, 255, 0.09);
+    --rule-strong: rgba(255, 255, 255, 0.17);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #e11d2e;
+    color: #ffffff;
+  }
+}
+
+/* Apple iPhone Keynote / SF Pro Display tight display hierarchy */
+.font-ios-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.042em;
+  font-weight: 800;
+}
+
+.font-ios-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.032em;
+  font-weight: 700;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Maximized full-width responsive container (eliminates cramped center feel) */
+.container-wide {
+  width: 100%;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container-wide {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-wide {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container-wide {
+    padding-left: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}
+
+/* Deep OLED red stage aura strictly behind center portrait — zero pale gray haze */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 42%,
+    rgba(225, 29, 46, 0.14) 0%,
+    rgba(0, 0, 0, 0) 68%
+  );
+}
+
+@keyframes marquee-strip {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-strip {
+  display: flex;
+  width: max-content;
+  animation: marquee-strip 38s linear infinite;
+}
+
+.animate-marquee-strip:hover {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222226;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e11d2e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-strip {
+    animation: none;
+  }
+}
